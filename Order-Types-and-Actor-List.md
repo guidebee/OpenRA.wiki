@@ -1,51 +1,52 @@
 # All unique orders found in Red Alert mod:
 =====================================
-AdvancedChronoshift
-Airstrike
-Attack
-AttackMove
-C4
-Capture
-Chronoshift
-Chronosphere
-Demolish
-Deploy
-DeployToUpgrade
-DeployTransform
-Detonate
-DetonateAttack
-Dock
-Enter
-EnterTransport
-GpsPower
-GrantConditionOnDeploy
-GrantUpgrade
-Guard
-Harvest
-Heal
-Infiltrate
-IronCurtain
-Move
-NukePower
-NukePowerInfoOrder
-ParatroopersPower
-PlaceBuilding
-Power
-Production
-Repair
-RepairBridge
-ReturnToBase
-Scatter
-Sell
-Sonar
-SovietParatroopers
-SovietSpyPlane
-SpyPlane
-StartBuildingRepair
-Steal
-Stop
-UkraineParabombs
-Unload
+
+* AdvancedChronoshift
+* Airstrike
+* Attack
+* AttackMove
+* C4
+* Capture
+* Chronoshift
+* Chronosphere
+* Demolish
+* Deploy
+* DeployToUpgrade
+* DeployTransform
+* Detonate
+* DetonateAttack
+* Dock
+* Enter
+* EnterTransport
+* GpsPower
+* GrantConditionOnDeploy
+* GrantUpgrade
+* Guard
+* Harvest
+* Heal
+* Infiltrate
+* IronCurtain
+* Move
+* NukePower
+* NukePowerInfoOrder
+* ParatroopersPower
+* PlaceBuilding
+* Power
+* Production
+* Repair
+* RepairBridge
+* ReturnToBase
+* Scatter
+* Sell
+* Sonar
+* SovietParatroopers
+* SovietSpyPlane
+* SpyPlane
+* StartBuildingRepair
+* Steal
+* Stop
+* UkraineParabombs
+* Unload
 
 # Actors and their supported orders:
 ================================
