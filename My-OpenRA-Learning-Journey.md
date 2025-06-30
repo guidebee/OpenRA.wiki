@@ -20,7 +20,7 @@ OpenRA uses a component-based architecture with a clear separation between the g
 ### Trait System
 At the heart of OpenRA is its trait system - a powerful approach where game entities (actors) are composed of modular traits. Each trait handles a specific aspect of functionality:
 
-- Traits like [`WeaponInfo`](https://github.com/guidebee/OpenRA/blob/main/OpenRA.Game/GameRules/WeaponInfo.cs) define combat capabilities
+- Traits like [`WeaponInfo`](https://github.com/guidebee/OpenRA/blob/bleed/OpenRA.Game/GameRules/WeaponInfo.cs) define combat capabilities
 - The engine uses dependency resolution to handle trait ordering
 - Traits communicate through well-defined interfaces
 
