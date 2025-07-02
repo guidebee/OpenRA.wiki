@@ -1,4 +1,4 @@
-# OpenRA Coordinate System
+# General/OpenRA Coordinate System
 
 OpenRA uses multiple coordinate systems to represent positions in the game world. This document explains the different coordinate types and how they relate to each other.
 
