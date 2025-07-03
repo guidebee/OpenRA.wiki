@@ -220,4 +220,166 @@ Projectile: GravityBomb
 - **ShakeScreen**: Visual effect that shakes the player's view
 - **FlashEffect**: Creates a flash effect (e.g., nuclear)
 
-This comprehensive breakdown shows the diverse range of projectiles and weapon systems in OpenRA, each designed for specific tactical purposes within the game.
+Let me research other projectile types available in the OpenRA codebase beyond Bullet and Missile projectiles. Let me search more specifically in the Projectiles namespace: Great! Now I can see several additional projectile types in the codebase. Let's examine them one by one, starting with LaserZap.cs: Let's continue examining the other projectile types: Let's also check a few of the more specialized projectiles: Based on my research of the OpenRA codebase, I can now provide you with a comprehensive overview of all the projectile types available in OpenRA, beyond the Bullet and Missile projectiles we discussed earlier.
+
+# Projectile Types in OpenRA
+
+In addition to the Bullet and Missile projectiles you asked about previously, OpenRA implements several other specialized projectile types to create diverse weapon effects in the game:
+
+## 1. InstantHit
+
+**Purpose**: Creates an immediate hit with no visible projectile
+
+**Key Features**:
+- Instant, invisible projectile that applies damage immediately
+- Primarily used for weapons that should have no travel time (like laser rifles)
+- Can have inaccuracy applied to simulate weapon spread
+- Blockable by units with appropriate blocking traits
+- The simplest projectile implementation in terms of visual effects
+
+**Usage Example**: Infantry rifles, sniper weapons, or any weapon that should hit instantly
+
+## 2. LaserZap
+
+**Purpose**: Creates beam-like laser weapons 
+
+**Key Features**:
+- Creates a straight-line beam effect between source and target
+- Configurable width, color, and duration
+- Can optionally track moving targets
+- Supports secondary "glow" beams for visual effect
+- Can be blocked by obstacles
+- Damage can be applied over multiple ticks
+
+**Usage Example**: Laser weapons like the Obelisk of Light in C&C
+
+## 3. Railgun
+
+**Purpose**: Creates electric/energy beams with helix effects
+
+**Key Features**:
+- Combines a central beam with a spiral helix effect around it
+- Highly customizable visual parameters for both beam and helix
+- Can damage all units along its path
+- Helix can pulse, fade, and spin over time
+- More visually complex than LaserZap
+
+**Usage Example**: Advanced energy weapons, railguns, Tesla weapons
+
+## 4. AreaBeam
+
+**Purpose**: Creates a beam that affects an area
+
+**Key Features**:
+- Beam that travels in a straight line, affecting an area along its path
+- Configurable speed, width, and duration
+- Damage can fall off with distance from the beam
+- Can apply damage at intervals while active
+- Supports different beam shapes (cylindrical or flat)
+
+**Usage Example**: Flamethrowers, lightning weapons, or any weapon that affects an area along a line
+
+## 5. GravityBomb
+
+**Purpose**: Creates a falling projectile affected by gravity
+
+**Key Features**:
+- Projectile with customizable acceleration vector (typically gravity)
+- Visually shows a bomb or similar object falling
+- Can have a shadow effect
+- Supports animation sequences during falling
+- Velocity and acceleration can be controlled in 3D space
+
+**Usage Example**: Bombs dropped from aircraft, mortars, or artillery shells
+
+## 6. NukeLaunch
+
+**Purpose**: Creates a nuclear missile launch and impact effect
+
+**Key Features**:
+- Specialized projectile for dramatic nuclear weapons
+- Two-phase flight path: ascent and descent
+- Configurable detonation altitude
+- Trail effects while in flight
+- Special launch and impact sequences
+
+**Usage Example**: Nuclear missile superweapons
+
+## 7. TeslaZap (C&C-specific)
+
+**Purpose**: Creates electricity-like effects
+
+**Key Features**:
+- Instant-hit projectile with lightning visual effects
+- Configurable "bright" and "dim" parts of the electrical effect
+- Can track targets as they move
+- Damage applied during a configurable portion of its visual duration
+- Creates a jagged electrical discharge visual
+
+**Usage Example**: Tesla coil weapons in Red Alert
+
+## 8. IonCannon (C&C-specific)
+
+**Purpose**: Simulates an orbital ion cannon strike
+
+**Key Features**:
+- Special effect for the Ion Cannon superweapon
+- Animated beam effect from above
+- Configurable impact delay
+- No physical projectile movement, just the visual and impact effects
+
+**Usage Example**: GDI Ion Cannon superweapon in C&C
+
+## 9. DropPodImpact (C&C-specific)
+
+**Purpose**: Simulates infantry drop pods impacting
+
+**Key Features**:
+- Special effect for reinforcement drop pods
+- Animation sequence at impact point
+- Configurable impact delay
+
+**Usage Example**: Special infantry delivery methods in Tiberian Sun
+
+## Comparison of Projectile Types
+
+| Projectile Type | Travel Time | Visibility | Tracking | Specialization |
+|----------------|-------------|------------|----------|----------------|
+| Bullet | Yes | Visible sprite | No | Basic projectile with optional arc |
+| Missile | Yes | Visible sprite | Yes | Tracking with complex flight path |
+| InstantHit | No | Invisible | No | Immediate damage application |
+| LaserZap | No | Visible beam | Optional | Energy beam effects |
+| Railgun | No | Visible beam + helix | No | Complex energy weapon visuals |
+| AreaBeam | Yes | Visible beam | Optional | Area damage along a line |
+| GravityBomb | Yes | Visible sprite | No | Falling projectiles with physics |
+| NukeLaunch | Yes | Visible sprite | No | Nuclear weapon effects |
+| TeslaZap | No | Visible electricity | Optional | Electric arc effects |
+| IonCannon | No | Visible beam | No | Orbital strike effects |
+| DropPodImpact | No | Visible effect | No | Drop pod landing effects |
+
+## Implementation Details
+
+All projectile types implement the `IProjectile` interface, which requires:
+- A `Tick` method to update the projectile state each game tick
+- A `Render` method to draw the projectile on screen
+
+However, they have very different internal implementations depending on their behavior:
+
+1. **Movement-based projectiles** (Bullet, Missile, GravityBomb):
+   - Track position, velocity, and sometimes acceleration
+   - Follow physical movement paths
+   - May have complex flight behavior
+
+2. **Beam-based projectiles** (LaserZap, Railgun, AreaBeam):
+   - Connect source and target with a visible effect
+   - Often use specialized renderable classes
+   - May apply damage along their path
+
+3. **Effect-based projectiles** (InstantHit, TeslaZap, IonCannon, DropPodImpact):
+   - Focus on visual and sound effects
+   - Apply damage immediately or after a short delay
+   - Often no physical movement simulation
+
+Each projectile type can be configured through its corresponding `IProjectileInfo` implementation, which defines parameters like speed, appearance, damage behavior, and special effects.
+
+This diverse set of projectile types allows OpenRA to recreate the wide range of weapon effects found in classic Command & Conquer games, from simple bullets to complex superweapons, each with their own distinct visual and gameplay characteristics.
