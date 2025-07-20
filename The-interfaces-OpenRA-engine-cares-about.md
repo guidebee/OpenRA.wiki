@@ -79,3 +79,38 @@ The `Mobile` trait is responsible for enabling movement for actors (units) in Op
     Locomotor: wheeled
     TurnSpeed: 20
   ...
+
+# OpenRA Trait Interface Lifecycle & Execution Order
+
+## 1. Actor Creation & Initialization
+- `IActorInit` — Called when the actor is first created.
+- `INotifyTraitAdded` — Called for each trait as it is added to the actor.
+- `IActorPreviewInit` — Called for preview actors (e.g., build previews).
+
+## 2. Game Loop (Each Tick)
+- `ITick` — Called every game tick for logic updates (movement, state, etc.).
+- `IRender` — Called every render frame to draw overlays, sprites, etc.
+
+## 3. Orders & Events
+- `INotifyOrderIssued` — Called when the actor receives an order.
+- `INotifyAttack` — Called when the actor attacks.
+- `INotifyTargeted` — Called when the actor is targeted by something.
+- `INotifyDamage` — Called when the actor takes damage.
+- `INotifyOwnerChanged` — Called when the actor’s owner changes.
+
+## 4. Actor Removal & Death
+- `INotifyKilled` — Called when the actor is killed.
+- `INotifyRemoved` — Called when the actor is removed from the world.
+- `INotifyTraitRemoved` — Called for each trait as it is removed from the actor.
+
+## 5. Data Resolution (as needed)
+- `IResolveOrderTarget` — Used to resolve order targets.
+- `IResolveAttackTarget` — Used to resolve attack targets.
+- `IResolveBuildableArea` — Used to resolve buildable areas.
+- `IResolveFootprint` — Used to resolve actor footprints.
+- `IResolveTooltip` — Used to provide tooltips.
+- `IResolveMapEditorData` — Used for map editor data.
+
+---
+
+> The most important lifecycle events are initialization, per-tick updates, event handling (orders, damage, etc.), and cleanup/removal. The engine ensures that all traits implementing a given interface are called in the order they were added to the actor.
