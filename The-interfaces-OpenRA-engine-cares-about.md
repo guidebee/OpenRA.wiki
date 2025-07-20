@@ -80,6 +80,7 @@ The `Mobile` trait is responsible for enabling movement for actors (units) in Op
     TurnSpeed: 20
   ...
 
+```
 # OpenRA Trait Interface Lifecycle & Execution Order
 
 ## 1. Actor Creation & Initialization
