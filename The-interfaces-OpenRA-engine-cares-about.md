@@ -26,3 +26,56 @@ In OpenRA, the engine recognizes a set of C# interfaces that define trait behavi
 | `IResolveMapEditorData`  | Used for map editor data                                   |
 
 > This list covers the most common interfaces. Custom traits can implement any of these to hook into the engine's logic at the appropriate time.
+
+# How the `Mobile` Trait Works in OpenRA
+
+The `Mobile` trait is responsible for enabling movement for actors (units) in OpenRA. It is a core trait used by vehicles, infantry, ships, and other movable entities.
+
+## Key Responsibilities
+
+- Handles movement orders (move, stop, attack-move, etc.)
+- Manages pathfinding and locomotion (e.g., wheeled, tracked, foot, naval)
+- Updates the actor's position each game tick
+- Responds to conditions that pause or modify movement (e.g., being captured, disabled)
+
+## How It Works
+
+1. **Trait Definition**
+   - The `Mobile` trait is defined in the actor's YAML (e.g., under `^Vehicle`, `^Infantry`, etc.).
+   - Example:
+     ```yaml
+     Mobile:
+       Locomotor: wheeled
+       TurnSpeed: 20
+       PauseOnCondition: being-captured
+     ```
+
+2. **Trait Implementation**
+   - In C#, `Mobile` implements interfaces like `ITick` (for per-tick updates) and order handling interfaces.
+   - It contains logic for pathfinding, movement state, and responding to orders.
+
+3. **Order Handling**
+   - When an actor receives a move order, the engine dispatches it to the `Mobile` trait.
+   - The trait calculates a path and begins moving the actor toward the target.
+
+4. **Game Loop**
+   - On each tick, the engine calls the `Tick` method on `Mobile`.
+   - The trait updates the actor's position, checks for arrival, obstacles, or interruptions.
+
+5. **Locomotor Types**
+   - The `Locomotor` property determines movement rules (e.g., speed, terrain passability).
+   - Common types: `wheeled`, `tracked`, `foot`, `naval`.
+
+6. **Pausing and Conditions**
+   - The `PauseOnCondition` property allows movement to be paused (e.g., when captured).
+
+## Example YAML
+
+```yaml
+^Vehicle:
+  ...
+  Mobile:
+    PauseOnCondition: being-captured
+    Locomotor: wheeled
+    TurnSpeed: 20
+  ...
