@@ -161,9 +161,7 @@ Manages scouting units to explore the map and gather intelligence.
 
 ---
 
-**Note:**  
-The above modules are representative of typical BotModules in OpenRA. Actual module names and configurations may vary by mod or OpenRA version. For exact implementation details, refer to the source files under
-## 2. Squads Logic in BotModules
+## Squads Logic in BotModules
 
 **Purpose:**  
 Squads (sometimes called "groups" or "platoons") are used by AI modules to coordinate multiple units for tasks such as attacking, defending, or scouting. This allows the AI to act in a more organized and strategic manner.
