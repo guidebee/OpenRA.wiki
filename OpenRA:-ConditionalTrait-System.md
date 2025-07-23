@@ -1,6 +1,6 @@
 # ConditionalTrait System: Example with Actor Level Up
 
-The [`ConditionalTrait`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) system in OpenRA enables or disables traits on an actor based on dynamic conditions, such as upgrades, states, or variables. This is ideal for features like level-up bonuses, unlockable abilities, or conditional behaviors.
+The [`ConditionalTrait`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) system in OpenRA enables or disables traits on an actor based on dynamic conditions, such as upgrades, states, or variables. This is ideal for features like level-up bonuses, unlockable abilities, or conditional behaviors.
 
 ---
 
@@ -8,7 +8,7 @@ The [`ConditionalTrait`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/
 
 ### 1. TraitInfo Layer
 
-The [`ConditionalTraitInfo`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) class is the base for trait info objects that want to be conditionally enabled.
+The [`ConditionalTraitInfo`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) class is the base for trait info objects that want to be conditionally enabled.
 
 ```csharp
 public abstract class ConditionalTraitInfo : TraitInfo, IObservesVariablesInfo, IRulesetLoaded
@@ -33,7 +33,7 @@ public abstract class ConditionalTraitInfo : TraitInfo, IObservesVariablesInfo, 
 
 ### 2. Trait Layer
 
-The [`ConditionalTrait<TInfo>`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) class is the base for traits that can be enabled/disabled.
+The [`ConditionalTrait<TInfo>`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) class is the base for traits that can be enabled/disabled.
 
 ```csharp
 public abstract class ConditionalTrait<InfoType> : IObservesVariables, IDisabledTrait, INotifyCreated, ISync where InfoType : ConditionalTraitInfo
@@ -85,7 +85,7 @@ public abstract class ConditionalTrait<InfoType> : IObservesVariables, IDisabled
 }
 ```
 
-- **GetVariableObservers**: Registers interest in variables used by [`RequiresCondition`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ).
+- **GetVariableObservers**: Registers interest in variables used by [`RequiresCondition`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ).
 - **IsTraitDisabled**: Tracks if the trait is currently disabled.
 - **RequiredConditionsChanged**: Called when relevant variables change; enables/disables the trait as needed.
 - **TraitEnabled/TraitDisabled**: Hooks for subclasses to implement behavior on enable/disable.
@@ -111,7 +111,7 @@ LevelUpBonus:
 ### 2. Granting the Condition
 
 - When the actor gains experience and levels up, its `Level` variable is increased.
-- The [`ConditionalTrait`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) system observes this variable.
+- The [`ConditionalTrait`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) system observes this variable.
 - When `Level` becomes 2 or higher, the condition `"Level >= 2"` becomes true.
 
 ### 3. Trait Activation Flow
@@ -131,7 +131,7 @@ flowchart TD
 
 - When the actor levels up, the trait system is notified.
 - The condition is re-evaluated.
-- If the condition is now true, [`TraitEnabled`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) is called, activating the trait.
+- If the condition is now true, [`TraitEnabled`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) is called, activating the trait.
 
 ---
 
@@ -179,10 +179,10 @@ LevelUpBonus:
 
 | Component                | Role                                                      |
 |--------------------------|-----------------------------------------------------------|
-| [`ConditionalTraitInfo`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )   | Stores the condition expression for enabling the trait    |
-| [`ConditionalTrait`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )       | Enables/disables trait based on condition                 |
-| [`RequiresCondition`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )      | Boolean expression evaluated against actor's variables    |
-| [`TraitEnabled/Disabled`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )  | Hooks for subclasses to implement enable/disable behavior |
+| [`ConditionalTraitInfo`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )   | Stores the condition expression for enabling the trait    |
+| [`ConditionalTrait`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )       | Enables/disables trait based on condition                 |
+| [`RequiresCondition`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )      | Boolean expression evaluated against actor's variables    |
+| [`TraitEnabled/Disabled`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs )  | Hooks for subclasses to implement enable/disable behavior |
 | `Level` variable         | Updated when actor levels up, triggers condition check    |
 
 ---
@@ -204,4 +204,4 @@ LevelUpBonus:
 ---
 
 **In summary:**  
-Use [`ConditionalTrait`](../../../C:/workspace/OpenRA/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) to make traits that activate when an actor reaches a certain level, gains an upgrade, or meets any other condition. The system observes relevant variables and manages trait state automatically.
+Use [`ConditionalTrait`](https://github.com/guidebee/OpenRA/blob/learnCode/OpenRA.Mods.Common/Traits/Conditions/ConditionalTrait.cs ) to make traits that activate when an actor reaches a certain level, gains an upgrade, or meets any other condition. The system observes relevant variables and manages trait state automatically.
