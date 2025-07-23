@@ -193,13 +193,6 @@ LevelUpBonus:
 - **Reactive:** The system automatically enables/disables traits as conditions change.
 - **Flexible:** Works for any variable or combination of variables, not just level.
 
----
-
-## See Also
-
-- [BooleanExpression](https://github.com/OpenRA/OpenRA/wiki/BooleanExpression)
-- [Trait System Overview](https://github.com/OpenRA/OpenRA/wiki/Trait-System)
-- [Upgrades and Conditions](https://github.com/OpenRA/OpenRA/wiki/Upgrades-and-Conditions)
 
 ---
 
